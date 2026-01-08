@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator - 88Sphone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .login-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* Main App */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+        }
+        
+        .logout-btn {
+            padding: 10px 25px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 20px;
+        }
+        
+        .form-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        .form-panel h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .preview-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .print-btn {
+            background: #3498db;
+            color: white;
+        }
+        
+        .print-btn:hover {
+            background: #2980b9;
+        }
+        
+        .download-btn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: #27ae60;
+        }
+        
+        /* Invoice Styles */
+        .invoice-preview {
+            background: white;
+            border: 2px solid #000;
+            min-height: 600px;
+        }
+        
+        .invoice-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 30px;
+            border-bottom: 2px solid #000;
+            gap: 30px;
+        }
+        
+        .company-info h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-title-section {
+            text-align: right;
+        }
+        
+        .invoice-title {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-number {
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+        
+        .bill-to-section {
+            padding: 25px 30px;
+            background: #f8f8f8;
+            border-bottom: 2px solid #000;
+        }
+        
+        .bill-to-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .bill-to-name {
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .items-table thead {
+            background: #000;
+            color: white;
+        }
+        
+        .items-table th {
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        
+        .items-table td {
+            padding: 20px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .item-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .item-specs {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+        
+        .total-section {
+            background: #f8f8f8;
+            padding: 25px 30px;
+            border-top: 2px solid #000;
+        }
+        
+        .total-row {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        
+        .total-row.grand-total {
+            border-top: 2px solid #000;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        
+        .total-label {
+            text-align: right;
+            padding-right: 20px;
+            font-weight: 600;
+        }
+        
+        .total-label.grand {
+            font-size: 1.3em;
+            font-weight: 900;
+        }
+        
+        .total-value {
+            text-align: right;
+            font-weight: 700;
+        }
+        
+        .total-value.grand {
+            font-size: 1.4em;
+            font-weight: 900;
+        }
+        
+        .terbilang-section {
+            padding: 15px 30px;
+            text-align: center;
+            font-style: italic;
+            color: #555;
+            border-top: 1px dashed #000;
+        }
+        
+        .footer-notes {
+            padding: 20px 30px;
+            border-top: 2px solid #000;
+            background: #f8f8f8;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        
+        .bank-info {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .bank-box {
+            background: white;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 0.85em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header,
+            .form-panel,
+            .action-buttons {
+                display: none !important;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-panel {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .invoice-preview {
+                border: 1px solid #000;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <h2 class="login-title">🔒 Invoice Generator</h2>
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <input type="password" id="passwordInput" placeholder="Masukkan Password" required>
+            <button type="submit" class="login-btn">LOGIN</button>
+        </form>
+        <div class="error-message" id="errorMessage">Password salah!</div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="mainApp">
+        <div class="header">
+            <h1>📄 Invoice Generator - 88Sphone</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="content-grid">
+            <!-- Form Panel -->
+            <div class="form-panel">
+                <h2>Input Data Invoice</h2>
+                
+                <div class="form-group">
+                    <label>Nomor Invoice</label>
+                    <input type="text" id="invoiceNumber" value="INV-2025-001" placeholder="INV-2025-001">
+                </div>
+
+                <div class="form-group">
+                    <label>Bill To (Nama Pelanggan)</label>
+                    <input type="text" id="billTo" placeholder="CV. Mutiara Unggul Persada">
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="productName" placeholder="ASUS VivoBook Go 14 E1404FA">
+                </div>
+
+                <div class="form-group">
+                    <label>Spesifikasi / Deskripsi</label>
+                    <textarea id="productSpecs" placeholder="• 8GB RAM / 512GB SSD
+• Intel Core Processor
+• Windows 11 Home"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Unit Price (Rp)</label>
+                    <input type="number" id="unitPrice" value="7400000" min="0">
+                </div>
+
+                <button class="generate-btn" onclick="generateInvoice()">Generate Invoice</button>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <div class="action-buttons">
+                    <button class="action-btn print-btn" onclick="printInvoice()">🖨️ Print / Save PDF</button>
+                    <button class="action-btn download-btn" onclick="downloadInvoice()">💾 Download HTML</button>
+                </div>
+
+                <div class="invoice-preview" id="invoicePreview">
+                    <div class="invoice-header">
+                        <div class="company-info">
+                            <h1>88SPHONE</h1>
+                        </div>
+                        <div class="invoice-title-section">
+                            <div class="invoice-title">INVOICE</div>
+                            <div class="invoice-number" id="previewNumber">No: INV-2025-001</div>
+                            <div class="invoice-date" id="previewDate"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bill-to-section">
+                        <div class="bill-to-title">BILL TO:</div>
+                        <div class="bill-to-name" id="previewBillTo">-</div>
+                    </div>
+                    
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">NO</th>
+                                <th>DESCRIPTION</th>
+                                <th style="width: 80px; text-align: center;">QTY</th>
+                                <th style="width: 140px; text-align: right;">UNIT PRICE</th>
+                                <th style="width: 150px; text-align: right;">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <tr>
+                                <td style="text-align: center;">1</td>
+                                <td>
+                                    <div class="item-name">-</div>
+                                    <div class="item-specs">-</div>
+                                </td>
+                                <td style="text-align: center;">-</td>
+                                <td style="text-align: right;">-</td>
+                                <td style="text-align: right;"><strong>-</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="total-section">
+                        <div class="total-row">
+                            <div class="total-label">Subtotal:</div>
+                            <div class="total-value" id="previewSubtotal">Rp 0</div>
+                        </div>
+                        <div class="total-row">
+                            <div class="total-label">Tax (0%):</div>
+                            <div class="total-value">Rp 0</div>
+                        </div>
+                        <div class="total-row grand-total">
+                            <div class="total-label grand">TOTAL:</div>
+                            <div class="total-value grand" id="previewTotal">Rp 0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="terbilang-section">
+                        <strong>Terbilang:</strong> <em id="previewTerbilang">-</em>
+                    </div>
+                    
+                    <div class="footer-notes">
+                        <strong>INFORMASI PEMBAYARAN</strong>
+                        <div class="bank-info">
+                            <div class="bank-box">
+                                <strong>BCA</strong><br>
+                                1951769130<br>
+                                A/N CHEN CHIEN AN
+                            </div>
+                            <div class="bank-box">
+                                <strong>MANDIRI</strong><br>
+                                1050020049551<br>
+                                A/N CHEN CHIEN AN
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <strong>Terima kasih atas kepercayaan Anda!</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password (Ganti dengan password Anda)
+        const PASSWORD = "88sphone2025";
+        
+        // Check if already logged in
+        if (sessionStorage.getItem('loggedIn') === 'true') {
+            showApp();
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === PASSWORD) {
+                sessionStorage.setItem('loggedIn', 'true');
+                showApp();
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('errorMessage').style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        function showApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            setCurrentDate();
+            generateInvoice();
+        }
+        
+        function logout() {
+            sessionStorage.removeItem('loggedIn');
+            location.reload();
+        }
+        
+        function setCurrentDate() {
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('previewDate').innerHTML = 
+                '<strong>Date:</strong> ' + today.toLocaleDateString('id-ID', options);
+        }
+        
+        function formatRupiah(number) {
+            return 'Rp ' + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        function numberToWords(number) {
+            const ones = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan'];
+            const tens = ['', '', 'Dua Puluh', 'Tiga Puluh', 'Empat Puluh', 'Lima Puluh', 'Enam Puluh', 'Tujuh Puluh', 'Delapan Puluh', 'Sembilan Puluh'];
+            const teens = ['Sepuluh', 'Sebelas', 'Dua Belas', 'Tiga Belas', 'Empat Belas', 'Lima Belas', 'Enam Belas', 'Tujuh Belas', 'Delapan Belas', 'Sembilan Belas'];
+            
+            if (number === 0) return 'Nol';
+            
+            function convertHundreds(num) {
+                let result = '';
+                
+                if (num >= 100) {
+                    result += (num >= 200 ? ones[Math.floor(num / 100)] + ' Ratus' : 'Seratus');
+                    num %= 100;
+                    if (num > 0) result += ' ';
+                }
+                
+                if (num >= 20) {
+                    result += tens[Math.floor(num / 10)];
+                    num %= 10;
+                    if (num > 0) result += ' ' + ones[num];
+                } else if (num >= 10) {
+                    result += teens[num - 10];
+                } else if (num > 0) {
+                    result += ones[num];
+                }
+                
+                return result;
+            }
+            
+            if (number >= 1000000) {
+                const millions = Math.floor(number / 1000000);
+                let result = (millions === 1 ? 'Satu' : convertHundreds(millions)) + ' Juta';
+                number %= 1000000;
+                if (number > 0) result += ' ' + numberToWords(number);
+                return result;
+            }
+            
+            if (number >= 1000) {
+                const thousands = Math.floor(number / 1000);
+                let result = (thousands === 1 ? 'Seribu' : convertHundreds(thousands) + ' Ribu');
+                number %= 1000;
+                if (number > 0) result += ' ' + convertHundreds(number);
+                return result;
+            }
+            
+            return convertHundreds(number);
+        }
+        
+        function generateInvoice() {
+            const invoiceNumber = document.getElementById('invoiceNumber').value || 'INV-2025-001';
+            const billTo = document.getElementById('billTo').value || '-';
+            const productName = document.getElementById('productName').value || '-';
+            const productSpecs = document.getElementById('productSpecs').value || '-';
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const unitPrice = parseInt(document.getElementById('unitPrice').value) || 0;
+            const amount = quantity * unitPrice;
+            
+            // Update preview
+            document.getElementById('previewNumber').textContent = 'No: ' + invoiceNumber;
+            document.getElementById('previewBillTo').textContent = billTo;
+            
+            // Update items table
+            document.getElementById('itemsTableBody').innerHTML = `
+                <tr>
+                    <td style="text-align: center;">1</td>
+                    <td>
+                        <div class="item-name">${productName}</div>
+                        <div class="item-specs">${productSpecs}</div>
+                    </td>
+                    <td style="text-align: center;">${quantity}</td>
+                    <td style="text-align: right;">${formatRupiah(unitPrice)}</td>
+                    <td style="text-align: right;"><strong>${formatRupiah(amount)}</strong></td>
+                </tr>
+            `;
+            
+            // Update totals
+            document.getElementById('previewSubtotal').textContent = formatRupiah(amount);
+            document.getElementById('previewTotal').textContent = formatRupiah(amount);
+            
+            // Update terbilang
+            const terbilang = numberToWords(amount) + ' Rupiah';
+            document.getElementById('previewTerbilang').textContent = terbilang;
+        }
+        
+        function printInvoice() {
+            window.print();
+        }
+        
+        function downloadInvoice() {
+            const invoiceHTML = document.getElementById('invoicePreview').outerHTML;
+            const fullHTML = `
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice 88Sphone</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        ${document.querySelector('style').innerHTML}
+    </style>
+</head>
+<body>
+    ${invoiceHTML}
+</body>
+</html>
+            `;
+            
+            const blob = new Blob([fullHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'invoice-88sphone.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
