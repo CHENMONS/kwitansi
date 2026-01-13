@@ -71,7 +71,7 @@
         
         /* Main App */
         .app-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             display: none;
         }
@@ -108,7 +108,7 @@
         
         .content-grid {
             display: grid;
-            grid-template-columns: 400px 1fr;
+            grid-template-columns: 450px 1fr;
             gap: 20px;
         }
         
@@ -118,6 +118,8 @@
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             height: fit-content;
+            max-height: 85vh;
+            overflow-y: auto;
         }
         
         .form-panel h2 {
@@ -147,8 +149,79 @@
         }
         
         .form-group textarea {
-            min-height: 80px;
+            min-height: 60px;
             resize: vertical;
+        }
+        
+        .items-section {
+            border-top: 2px solid #ddd;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        .items-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-card {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .item-number {
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .remove-item-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .remove-item-btn:hover {
+            background: #c0392b;
+        }
+        
+        .add-item-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .add-item-btn:hover {
+            background: #27ae60;
+        }
+        
+        .add-item-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
         }
         
         .generate-btn {
@@ -401,7 +474,7 @@
             }
         }
         
-        @media (max-width: 1024px) {
+        @media (max-width: 1200px) {
             .content-grid {
                 grid-template-columns: 1fr;
             }
@@ -441,24 +514,16 @@
                     <input type="text" id="billTo" placeholder="NAMA CUSTOMER">
                 </div>
 
-                <div class="form-group">
-                    <label>Nama Produk</label>
-                    <input type="text" id="productName" placeholder="NAMA PRODUCT">
-                </div>
-
-                <div class="form-group">
-                    <label>Spesifikasi / Deskripsi</label>
-                    <textarea id="productSpecs" placeholder="DESKRIPSI"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Quantity</label>
-                    <input type="number" id="quantity" value="0" min="1">
-                </div>
-
-                <div class="form-group">
-                    <label>Unit Price (Rp)</label>
-                    <input type="number" id="unitPrice" value="0" min="0">
+                <div class="items-section">
+                    <h3>
+                        <span>Items (<span id="itemCount">1</span>/10)</span>
+                    </h3>
+                    
+                    <div id="itemsContainer">
+                        <!-- Items akan ditambahkan di sini -->
+                    </div>
+                    
+                    <button class="add-item-btn" onclick="addItem()" id="addItemBtn">+ Tambah Item</button>
                 </div>
 
                 <button class="generate-btn" onclick="generateInvoice()">Generate Invoice</button>
@@ -555,10 +620,10 @@
     </div>
 
     <script>
-        // Password (Ganti dengan password Anda)
         const PASSWORD = "88sphone2025";
+        let itemCounter = 0;
+        const MAX_ITEMS = 10;
         
-        // Check if already logged in
         if (sessionStorage.getItem('loggedIn') === 'true') {
             showApp();
         }
@@ -582,6 +647,7 @@
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             setCurrentDate();
+            addItem(); // Add first item by default
             generateInvoice();
         }
         
@@ -595,6 +661,71 @@
             const options = { year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('previewDate').innerHTML = 
                 '<strong>Date:</strong> ' + today.toLocaleDateString('id-ID', options);
+        }
+        
+        function addItem() {
+            if (itemCounter >= MAX_ITEMS) return;
+            
+            itemCounter++;
+            const container = document.getElementById('itemsContainer');
+            
+            const itemCard = document.createElement('div');
+            itemCard.className = 'item-card';
+            itemCard.id = `item-${itemCounter}`;
+            
+            itemCard.innerHTML = `
+                <div class="item-header">
+                    <span class="item-number">Item ${itemCounter}</span>
+                    <button class="remove-item-btn" onclick="removeItem(${itemCounter})">Hapus</button>
+                </div>
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="productName-${itemCounter}" placeholder="NAMA PRODUCT">
+                </div>
+                <div class="form-group">
+                    <label>Spesifikasi / Deskripsi</label>
+                    <textarea id="productSpecs-${itemCounter}" placeholder="DESKRIPSI"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity-${itemCounter}" value="1" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Unit Price (Rp)</label>
+                    <input type="number" id="unitPrice-${itemCounter}" value="0" min="0">
+                </div>
+            `;
+            
+            container.appendChild(itemCard);
+            updateItemCount();
+            updateAddButton();
+        }
+        
+        function removeItem(id) {
+            const item = document.getElementById(`item-${id}`);
+            if (item) {
+                item.remove();
+                updateItemCount();
+                updateAddButton();
+            }
+        }
+        
+        function updateItemCount() {
+            const count = document.querySelectorAll('.item-card').length;
+            document.getElementById('itemCount').textContent = count;
+        }
+        
+        function updateAddButton() {
+            const count = document.querySelectorAll('.item-card').length;
+            const addBtn = document.getElementById('addItemBtn');
+            
+            if (count >= MAX_ITEMS) {
+                addBtn.disabled = true;
+                addBtn.textContent = '✓ Maksimal 10 Item';
+            } else {
+                addBtn.disabled = false;
+                addBtn.textContent = '+ Tambah Item';
+            }
         }
         
         function formatRupiah(number) {
@@ -652,36 +783,55 @@
         function generateInvoice() {
             const invoiceNumber = document.getElementById('invoiceNumber').value || 'INV-2025-001';
             const billTo = document.getElementById('billTo').value || '-';
-            const productName = document.getElementById('productName').value || '-';
-            const productSpecs = document.getElementById('productSpecs').value || '-';
-            const quantity = parseInt(document.getElementById('quantity').value) || 1;
-            const unitPrice = parseInt(document.getElementById('unitPrice').value) || 0;
-            const amount = quantity * unitPrice;
             
-            // Update preview
             document.getElementById('previewNumber').textContent = 'No: ' + invoiceNumber;
             document.getElementById('previewBillTo').textContent = billTo;
             
-            // Update items table
-            document.getElementById('itemsTableBody').innerHTML = `
-                <tr>
-                    <td style="text-align: center;">1</td>
-                    <td>
-                        <div class="item-name">${productName}</div>
-                        <div class="item-specs">${productSpecs}</div>
-                    </td>
-                    <td style="text-align: center;">${quantity}</td>
-                    <td style="text-align: right;">${formatRupiah(unitPrice)}</td>
-                    <td style="text-align: right;"><strong>${formatRupiah(amount)}</strong></td>
-                </tr>
-            `;
+            // Get all items
+            const items = [];
+            const itemCards = document.querySelectorAll('.item-card');
             
-            // Update totals
-            document.getElementById('previewSubtotal').textContent = formatRupiah(amount);
-            document.getElementById('previewTotal').textContent = formatRupiah(amount);
+            itemCards.forEach((card, index) => {
+                const id = card.id.split('-')[1];
+                const productName = document.getElementById(`productName-${id}`).value || '-';
+                const productSpecs = document.getElementById(`productSpecs-${id}`).value || '-';
+                const quantity = parseInt(document.getElementById(`quantity-${id}`).value) || 0;
+                const unitPrice = parseInt(document.getElementById(`unitPrice-${id}`).value) || 0;
+                
+                items.push({
+                    name: productName,
+                    specs: productSpecs,
+                    quantity: quantity,
+                    unitPrice: unitPrice,
+                    amount: quantity * unitPrice
+                });
+            });
             
-            // Update terbilang
-            const terbilang = numberToWords(amount) + ' Rupiah';
+            // Generate table rows
+            let tableHTML = '';
+            let grandTotal = 0;
+            
+            items.forEach((item, index) => {
+                grandTotal += item.amount;
+                tableHTML += `
+                    <tr>
+                        <td style="text-align: center;">${index + 1}</td>
+                        <td>
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-specs">${item.specs}</div>
+                        </td>
+                        <td style="text-align: center;">${item.quantity}</td>
+                        <td style="text-align: right;">${formatRupiah(item.unitPrice)}</td>
+                        <td style="text-align: right;"><strong>${formatRupiah(item.amount)}</strong></td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('itemsTableBody').innerHTML = tableHTML;
+            document.getElementById('previewSubtotal').textContent = formatRupiah(grandTotal);
+            document.getElementById('previewTotal').textContent = formatRupiah(grandTotal);
+            
+            const terbilang = numberToWords(grandTotal) + ' Rupiah';
             document.getElementById('previewTerbilang').textContent = terbilang;
         }
         
