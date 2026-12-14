@@ -3,8 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice Generator - 88Sphone</title>
+    <title>Invoice Generator Pro - 88Sphone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-app: #f1f5f9;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,727 +29,1406 @@
         }
         
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
             min-height: 100vh;
+        }
+
+        /* ================= LOGIN SCREEN ================= */
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
             padding: 20px;
         }
-        
-        /* Login Screen */
+
         .login-container {
+            width: 100%;
             max-width: 400px;
-            margin: 100px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        
-        .login-title {
+            background: #ffffff;
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
-            font-size: 2em;
-            margin-bottom: 30px;
-            color: #333;
+        }
+
+        .login-logo {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .login-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
         }
         
         .login-form input {
             width: 100%;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1em;
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
         
         .login-btn {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 13px;
+            background: var(--primary);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 1.1em;
+            border-radius: 10px;
+            font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
         
         .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            background: var(--accent);
+            transform: translateY(-1px);
         }
         
         .error-message {
-            color: #e74c3c;
-            text-align: center;
-            margin-top: 10px;
+            color: var(--danger);
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 14px;
             display: none;
         }
-        
-        /* Main App */
+
+        /* ================= MAIN APP NAVBAR ================= */
         .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
             display: none;
         }
-        
-        .header {
-            background: white;
-            padding: 20px 30px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
-        
-        .header h1 {
-            color: #333;
-            font-size: 2em;
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        
-        .logout-btn {
-            padding: 10px 25px;
-            background: #e74c3c;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+
+        .navbar-brand h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-pro {
+            background: rgba(37, 99, 235, 0.3);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            color: #93c5fd;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-nav {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
             font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-        
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+        .btn-reset:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
         .logout-btn:hover {
-            background: #c0392b;
+            background: var(--danger);
+            color: white;
         }
-        
-        .content-grid {
+
+        /* ================= WORKSPACE GRID ================= */
+        .workspace {
+            max-width: 1480px;
+            margin: 24px auto;
+            padding: 0 24px;
             display: grid;
-            grid-template-columns: 450px 1fr;
-            gap: 20px;
+            grid-template-columns: 460px 1fr;
+            gap: 24px;
+            align-items: start;
         }
-        
+
+        /* ================= FORM PANEL ================= */
         .form-panel {
             background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            height: fit-content;
-            max-height: 85vh;
-            overflow-y: auto;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
         }
-        
-        .form-panel h2 {
-            margin-bottom: 20px;
-            color: #333;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 1em;
-            font-family: 'Arial', sans-serif;
-        }
-        
-        .form-group textarea {
-            min-height: 60px;
-            resize: vertical;
-        }
-        
-        .items-section {
-            border-top: 2px solid #ddd;
-            padding-top: 20px;
-            margin-top: 20px;
-        }
-        
-        .items-section h3 {
-            margin-bottom: 15px;
-            color: #667eea;
+
+        .panel-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            background: #f8fafc;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
-        .item-card {
-            background: #f8f9fa;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            position: relative;
+
+        .panel-header h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
         }
-        
+
+        .form-body {
+            padding: 20px 24px;
+            max-height: calc(100vh - 145px);
+            overflow-y: auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 12px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 54px;
+            resize: vertical;
+        }
+
+        .input-with-btn {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-mini {
+            padding: 0 10px;
+            background: #f1f5f9;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-mini:hover { background: #e2e8f0; }
+
+        /* Logo Upload Box */
+        .logo-upload-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.8rem;
+        }
+
+        .logo-upload-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Item Cards */
+        .items-divider {
+            border-top: 1px solid var(--border);
+            margin: 18px 0 14px;
+            padding-top: 14px;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .item-card:hover {
+            border-color: #cbd5e1;
+        }
+
         .item-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
-        
+
         .item-number {
-            font-weight: 700;
-            color: #667eea;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: #e2e8f0;
+            padding: 3px 9px;
+            border-radius: 6px;
         }
-        
+
         .remove-item-btn {
-            background: #e74c3c;
-            color: white;
+            background: #fee2e2;
+            color: var(--danger);
             border: none;
-            padding: 5px 12px;
-            border-radius: 5px;
+            padding: 4px 10px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 0.9em;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
         }
-        
         .remove-item-btn:hover {
-            background: #c0392b;
+            background: var(--danger);
+            color: white;
         }
-        
+
         .add-item-btn {
             width: 100%;
-            padding: 12px;
-            background: #2ecc71;
-            color: white;
-            border: none;
-            border-radius: 5px;
+            padding: 10px;
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1.5px dashed #93c5fd;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: 600;
-            margin-bottom: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            transition: all 0.2s;
         }
-        
         .add-item-btn:hover {
-            background: #27ae60;
+            background: #dbeafe;
+            border-color: var(--accent);
         }
-        
         .add-item-btn:disabled {
-            background: #95a5a6;
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #cbd5e1;
             cursor: not-allowed;
         }
-        
-        .generate-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
+
+        /* ================= PREVIEW PANEL ================= */
+        .preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
-        
-        .generate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .preview-panel {
+
+        .toolbar {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 14px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        
+
+        .toolbar-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
         .action-buttons {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
         }
-        
+
         .action-btn {
-            flex: 1;
-            padding: 12px;
+            padding: 10px 18px;
             border: none;
-            border-radius: 5px;
-            font-weight: 600;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
         }
-        
+
         .print-btn {
-            background: #3498db;
+            background: var(--primary);
             color: white;
         }
-        
-        .print-btn:hover {
-            background: #2980b9;
-        }
-        
+        .print-btn:hover { background: var(--accent); }
+
         .download-btn {
-            background: #2ecc71;
+            background: var(--success);
             color: white;
         }
-        
-        .download-btn:hover {
-            background: #27ae60;
+        .download-btn:hover { background: #059669; }
+
+        /* ================= A4 INVOICE PAPER ================= */
+        .invoice-paper-container {
+            overflow-x: auto;
+            padding-bottom: 20px;
         }
-        
-        /* Invoice Styles */
+
         .invoice-preview {
-            background: white;
-            border: 2px solid #000;
-            min-height: 600px;
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+            position: relative;
         }
-        
+
+        .invoice-top-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #0f172a 0%, #334155 60%, #94a3b8 100%);
+        }
+
         .invoice-header {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            padding: 30px;
-            border-bottom: 2px solid #000;
-            gap: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 32px 40px 24px;
+            border-bottom: 1.5px solid #e2e8f0;
+            gap: 24px;
         }
-        
-        .company-info h1 {
-            font-size: 2.5em;
-            font-weight: 900;
-            margin-bottom: 10px;
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        
-        .invoice-title-section {
+
+        .brand-logo-display {
+            max-height: 85px;
+            width: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-logo-display img {
+            max-height: 82px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-tagline {
+            font-size: 0.78rem;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        .invoice-meta-section {
             text-align: right;
         }
-        
+
         .invoice-title {
-            font-size: 2.2em;
+            font-size: 2.25rem;
             font-weight: 900;
-            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+            color: #0f172a;
+            line-height: 1;
+            margin-bottom: 12px;
         }
-        
-        .invoice-number {
-            font-size: 1em;
-            margin-bottom: 5px;
+
+        .meta-table {
+            margin-left: auto;
+            font-size: 0.85rem;
+            border-collapse: collapse;
         }
-        
-        .bill-to-section {
-            padding: 25px 30px;
-            background: #f8f8f8;
-            border-bottom: 2px solid #000;
+
+        .meta-table td {
+            padding: 3px 0;
         }
-        
-        .bill-to-title {
-            font-size: 1.1em;
+
+        .meta-label {
+            color: #64748b;
+            padding-right: 14px !important;
+            font-weight: 500;
+        }
+
+        .meta-value {
             font-weight: 700;
-            margin-bottom: 8px;
+            color: #0f172a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
         }
-        
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .status-lunas {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+        }
+
+        .status-dp {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #fcd34d;
+        }
+
+        .status-unpaid {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1.5px solid #fca5a5;
+        }
+
+        /* Bill To & Payment Info Grid */
+        .client-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            padding: 22px 40px;
+            background: #f8fafc;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
         .bill-to-name {
-            font-size: 1.2em;
-            font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 3px;
         }
-        
+
+        .bill-to-detail {
+            font-size: 0.83rem;
+            color: #475569;
+            line-height: 1.45;
+            white-space: pre-line;
+        }
+
+        /* Items Table */
+        .table-wrapper {
+            padding: 24px 40px 10px;
+        }
+
         .items-table {
             width: 100%;
             border-collapse: collapse;
         }
-        
-        .items-table thead {
-            background: #000;
-            color: white;
-        }
-        
-        .items-table th {
-            padding: 12px;
+
+        .items-table thead th {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             text-align: left;
-            font-size: 0.95em;
         }
-        
-        .items-table td {
-            padding: 20px 12px;
-            border-bottom: 1px solid #ddd;
+
+        .items-table thead th:first-child { border-radius: 6px 0 0 6px; text-align: center; }
+        .items-table thead th:last-child { border-radius: 0 6px 6px 0; }
+
+        .items-table tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            font-size: 0.875rem;
         }
-        
+
         .item-name {
             font-weight: 700;
-            margin-bottom: 5px;
+            color: #0f172a;
+            font-size: 0.92rem;
+            margin-bottom: 3px;
         }
-        
+
+        .item-imei {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
         .item-specs {
-            color: #666;
-            font-size: 0.9em;
-            line-height: 1.5;
+            color: #64748b;
+            font-size: 0.8rem;
+            line-height: 1.45;
             white-space: pre-line;
         }
-        
-        .total-section {
-            background: #f8f8f8;
-            padding: 25px 30px;
-            border-top: 2px solid #000;
+
+        .num-col {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
         }
-        
-        .total-row {
+
+        /* Summary & Totals */
+        .summary-grid {
             display: grid;
-            grid-template-columns: 1fr 250px;
-            margin-bottom: 12px;
-            font-size: 1em;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 24px;
+            padding: 16px 40px 24px;
+            align-items: start;
         }
-        
-        .total-row.grand-total {
-            border-top: 2px solid #000;
-            padding-top: 12px;
-            margin-top: 12px;
+
+        .notes-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.78rem;
+            color: #475569;
+            line-height: 1.5;
         }
-        
-        .total-label {
-            text-align: right;
-            padding-right: 20px;
+
+        .notes-box strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .totals-box {
+            width: 100%;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .total-row .val {
+            font-family: 'JetBrains Mono', monospace;
             font-weight: 600;
+            color: #0f172a;
         }
-        
-        .total-label.grand {
-            font-size: 1.3em;
-            font-weight: 900;
+
+        .total-row.discount .val {
+            color: #dc2626;
         }
-        
-        .total-value {
-            text-align: right;
-            font-weight: 700;
+
+        .total-row.grand-total {
+            border-top: 2px solid #0f172a;
+            margin-top: 8px;
+            padding-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
         }
-        
-        .total-value.grand {
-            font-size: 1.4em;
-            font-weight: 900;
+
+        .total-row.grand-total .val {
+            font-size: 1.12rem;
+            font-weight: 800;
         }
-        
-        .terbilang-section {
-            padding: 15px 30px;
-            text-align: center;
-            font-style: italic;
-            color: #555;
-            border-top: 1px dashed #000;
+
+        .terbilang-bar {
+            margin: 0 40px 24px;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            border-left: 3.5px solid #0f172a;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.8rem;
+            color: #334155;
         }
-        
-        .footer-notes {
-            padding: 20px 30px;
-            border-top: 2px solid #000;
-            background: #f8f8f8;
-            text-align: center;
-            font-size: 0.9em;
+
+        /* Footer Payment & Signature */
+        .invoice-footer {
+            padding: 22px 40px 30px;
+            background: #f8fafc;
+            border-top: 1.5px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: end;
         }
-        
-        .bank-info {
-            margin-top: 15px;
+
+        .bank-cards {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
+            gap: 10px;
+            margin-top: 8px;
         }
-        
-        .bank-box {
-            background: white;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            text-align: left;
-            font-size: 0.85em;
+
+        .bank-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 12px;
         }
-        
+
+        .bank-name {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #2563eb;
+            letter-spacing: 0.04em;
+        }
+
+        .bank-acc {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 2px 0;
+        }
+
+        .bank-holder {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .signature-box {
+            text-align: center;
+        }
+
+        .signature-space {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        .signature-line {
+            border-top: 1.5px solid #0f172a;
+            padding-top: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #0f172a;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .signature-role {
+            font-size: 0.72rem;
+            color: #64748b;
+        }
+
+        .social-strip {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 40px;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-handles {
+            display: flex;
+            gap: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* ================= PRINT STYLES ================= */
         @media print {
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
             body {
-                background: white;
-                padding: 0;
+                background: white !important;
+                padding: 0 !important;
             }
-            
-            .app-container {
-                max-width: 100%;
-            }
-            
-            .header,
-            .form-panel,
-            .action-buttons {
+            .navbar, .form-panel, .toolbar {
                 display: none !important;
             }
-            
-            .content-grid {
-                grid-template-columns: 1fr;
+            .workspace {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
             }
-            
-            .preview-panel {
-                box-shadow: none;
-                padding: 0;
+            .invoice-paper-container {
+                padding: 0 !important;
+                overflow: visible !important;
             }
-            
             .invoice-preview {
-                border: 1px solid #000;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
         }
-        
-        @media (max-width: 1200px) {
-            .content-grid {
+
+        @media (max-width: 1150px) {
+            .workspace {
                 grid-template-columns: 1fr;
+            }
+            .form-body {
+                max-height: none;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Login Screen -->
-    <div class="login-container" id="loginScreen">
-        <h2 class="login-title">🔒 Invoice Generator</h2>
-        <form class="login-form" onsubmit="handleLogin(event)">
-            <input type="password" id="passwordInput" placeholder="Masukkan Password" required>
-            <button type="submit" class="login-btn">LOGIN</button>
-        </form>
-        <div class="error-message" id="errorMessage">Password salah!</div>
+
+    <!-- LOGIN SCREEN -->
+    <div class="login-wrapper" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <!-- Inline SVG Logo 88Sphone -->
+                <svg width="140" height="75" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="metalGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#334155"/>
+                            <stop offset="50%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
+                        </linearGradient>
+                        <linearGradient id="silverSLogin" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="45%" stop-color="#94a3b8"/>
+                            <stop offset="55%" stop-color="#475569"/>
+                            <stop offset="100%" stop-color="#e2e8f0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Monogram 88 -->
+                    <g transform="translate(88, 4)">
+                        <path d="M26 42 C12 42 4 32 4 21 C4 9 14 2 26 2 C34 2 40 6 43 12 L34 17 C32 13 29 11 26 11 C19 11 14 15 14 21 C14 27 19 32 26 32 C32 32 36 28 38 21 L42 12 C45 5 52 2 60 2 C72 2 82 9 82 21 C82 32 74 42 60 42 C68 45 76 52 76 64 C76 77 65 86 52 86 C43 86 36 81 33 74 L42 69 C44 74 48 76 52 76 C60 76 66 71 66 64 C66 56 60 51 52 51 C45 51 41 56 39 64 L36 73 C33 81 26 86 17 86 C5 86 -4 77 -4 64 C-4 52 4 45 14 42 Z" fill="url(#metalGradLogin)"/>
+                        <!-- Leaf accent inside top right loop -->
+                        <path d="M50 28 C50 18 59 13 67 13 C67 22 61 28 50 28 Z" fill="#1e293b"/>
+                    </g>
+                    <!-- Wordmark 88Sphone -->
+                    <text x="130" y="122" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="-1">
+                        <tspan fill="#0f172a">88</tspan><tspan fill="url(#silverSLogin)" stroke="#334155" stroke-width="0.8">S</tspan><tspan fill="#0f172a">phone</tspan>
+                    </text>
+                </svg>
+            </div>
+            <h2 class="login-title">Invoice Generator</h2>
+            <p class="login-subtitle">Masuk untuk membuat & mengelola invoice 88Sphone</p>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <input type="password" id="passwordInput" placeholder="Masukkan Password Akses" required>
+                <button type="submit" class="login-btn">Masuk ke Dashboard</button>
+            </form>
+            <div class="error-message" id="errorMessage">Password salah! Silakan coba lagi.</div>
+        </div>
     </div>
 
-    <!-- Main App -->
+    <!-- MAIN APP -->
     <div class="app-container" id="mainApp">
-        <div class="header">
-            <h1>📄 Invoice Generator - 88Sphone</h1>
-            <button class="logout-btn" onclick="logout()">Logout</button>
-        </div>
-
-        <div class="content-grid">
-            <!-- Form Panel -->
-            <div class="form-panel">
-                <h2>Input Data Invoice</h2>
-                
-                <div class="form-group">
-                    <label>Nomor Invoice</label>
-                    <input type="text" id="invoiceNumber" value="INV-2025-001" placeholder="INV-2025-001">
-                </div>
-
-                <div class="form-group">
-                    <label>Bill To (Nama Pelanggan)</label>
-                    <input type="text" id="billTo" placeholder="NAMA CUSTOMER">
-                </div>
-
-                <div class="items-section">
-                    <h3>
-                        <span>Items (<span id="itemCount">1</span>/10)</span>
-                    </h3>
-                    
-                    <div id="itemsContainer">
-                        <!-- Items akan ditambahkan di sini -->
-                    </div>
-                    
-                    <button class="add-item-btn" onclick="addItem()" id="addItemBtn">+ Tambah Item</button>
-                </div>
-
-                <button class="generate-btn" onclick="generateInvoice()">Generate Invoice</button>
+        <header class="navbar">
+            <div class="navbar-brand">
+                <h1>88SPHONE INVOICE</h1>
+                <span class="badge-pro">Pro Edition</span>
             </div>
+            <div class="navbar-actions">
+                <button class="btn-nav btn-reset" onclick="resetForm()">🔄 Reset Form</button>
+                <button class="btn-nav logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
 
-            <!-- Preview Panel -->
-            <div class="preview-panel">
-                <div class="action-buttons">
-                    <button class="action-btn print-btn" onclick="printInvoice()">🖨️ Print / Save PDF</button>
-                    <button class="action-btn download-btn" onclick="downloadInvoice()">💾 Download HTML</button>
+        <main class="workspace">
+            <!-- LEFT: FORM PANEL -->
+            <section class="form-panel">
+                <div class="panel-header">
+                    <h2>⚙️ Pengaturan & Data Invoice</h2>
+                    <span style="font-size: 0.75rem; color: var(--success); font-weight: 600;">● Auto-Preview</span>
                 </div>
 
-                <div class="invoice-preview" id="invoicePreview">
-                    <div class="invoice-header">
-                        <div class="company-info">
-                            <h1>88SPHONE</h1>
-                        </div>
-                        <div class="invoice-title-section">
-                            <div class="invoice-title">INVOICE</div>
-                            <div class="invoice-number" id="previewNumber">No: INV-2025-001</div>
-                            <div class="invoice-date" id="previewDate"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="bill-to-section">
-                        <div class="bill-to-title">BILL TO:</div>
-                        <div class="bill-to-name" id="previewBillTo">-</div>
-                    </div>
-                    
-                    <table class="items-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 60px;">NO</th>
-                                <th>DESCRIPTION</th>
-                                <th style="width: 80px; text-align: center;">QTY</th>
-                                <th style="width: 140px; text-align: right;">UNIT PRICE</th>
-                                <th style="width: 150px; text-align: right;">AMOUNT</th>
-                            </tr>
-                        </thead>
-                        <tbody id="itemsTableBody">
-                            <tr>
-                                <td style="text-align: center;">1</td>
-                                <td>
-                                    <div class="item-name">-</div>
-                                    <div class="item-specs">-</div>
-                                </td>
-                                <td style="text-align: center;">-</td>
-                                <td style="text-align: right;">-</td>
-                                <td style="text-align: right;"><strong>-</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    
-                    <div class="total-section">
-                        <div class="total-row">
-                            <div class="total-label">Subtotal:</div>
-                            <div class="total-value" id="previewSubtotal">Rp 0</div>
-                        </div>
-                        <div class="total-row">
-                            <div class="total-label">Tax (0%):</div>
-                            <div class="total-value">Rp 0</div>
-                        </div>
-                        <div class="total-row grand-total">
-                            <div class="total-label grand">TOTAL:</div>
-                            <div class="total-value grand" id="previewTotal">Rp 0</div>
+                <div class="form-body">
+                    <!-- Logo Customization -->
+                    <div class="section-label">Identitas & Logo Toko</div>
+                    <div class="logo-upload-box">
+                        <span id="logoStatusText" style="font-weight: 600; color: #334155;">Logo: Default 88Sphone</span>
+                        <div class="logo-upload-actions">
+                            <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+                            <button type="button" class="btn-mini" style="padding: 5px 10px;" onclick="document.getElementById('logoInput').click()">📁 Ganti Logo</button>
+                            <button type="button" class="btn-mini" id="resetLogoBtn" style="padding: 5px 8px; display:none;" onclick="resetLogo()">↺</button>
                         </div>
                     </div>
-                    
-                    <div class="terbilang-section">
-                        <strong>Terbilang:</strong> <em id="previewTerbilang">-</em>
-                    </div>
-                    
-                    <div class="footer-notes">
-                        <strong>INFORMASI PEMBAYARAN</strong>
-                        <div class="bank-info">
-                            <div class="bank-box">
-                                <strong>BCA</strong><br>
-                                1951769130<br>
-                                A/N CHEN CHIEN AN
-                            </div>
-                            <div class="bank-box">
-                                <strong>MANDIRI</strong><br>
-                                1050020049551<br>
-                                A/N CHEN CHIEN AN
+
+                    <!-- Invoice Metadata -->
+                    <div class="section-label">Detail Dokumen</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nomor Invoice</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="invoiceNumber" oninput="generateInvoice()">
+                                <button type="button" class="btn-mini" title="Generate Nomor Baru" onclick="generateNewInvNumber()">Auto</button>
                             </div>
                         </div>
-                        <div style="margin-top: 15px;">
-                            <strong>Terima kasih atas kepercayaan Anda!</strong>
+                        <div class="form-group">
+                            <label>Tanggal Invoice (Bisa Diedit)</label>
+                            <input type="date" id="invoiceDate" onchange="generateInvoice()">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status Pembayaran</label>
+                            <select id="paymentStatus" onchange="generateInvoice()">
+                                <option value="LUNAS">LUNAS (PAID)</option>
+                                <option value="DP">DP / PARTIAL</option>
+                                <option value="UNPAID">BELUM LUNAS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Metode Pembayaran</label>
+                            <select id="paymentMethod" onchange="generateInvoice()">
+                                <option value="Transfer Bank (BCA / Mandiri)">Transfer Bank</option>
+                                <option value="Cash / COD">Cash / COD</option>
+                                <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+                                <option value="Tokopedia / Shopee">Marketplace</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Customer Info -->
+                    <div class="section-label">Data Pelanggan (Bill To)</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nama Customer</label>
+                            <input type="text" id="billTo" placeholder="Contoh: Budi Santoso" oninput="generateInvoice()">
+                        </div>
+                        <div class="form-group">
+                            <label>No. HP / WhatsApp</label>
+                            <input type="text" id="customerPhone" placeholder="0812-xxxx-xxxx" oninput="generateInvoice()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat / Lokasi COD (Opsional)</label>
+                        <input type="text" id="customerAddress" placeholder="Contoh: Medan / Sun Plaza" oninput="generateInvoice()">
+                    </div>
+
+                    <!-- Items Section -->
+                    <div class="items-divider">
+                        <div class="section-label">
+                            <span>Daftar Produk (<span id="itemCount">1</span>/10)</span>
+                        </div>
+                        <div id="itemsContainer"></div>
+                        <button type="button" class="add-item-btn" onclick="addItem()" id="addItemBtn">+ Tambah Item Produk</button>
+                    </div>
+
+                    <!-- Additional Calculations -->
+                    <div class="items-divider">
+                        <div class="section-label">Potongan, Biaya & Catatan</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Diskon / Potongan (Rp)</label>
+                                <input type="number" id="discountAmount" value="0" min="0" oninput="generateInvoice()">
+                            </div>
+                            <div class="form-group">
+                                <label>Ongkir / Biaya Lain (Rp)</label>
+                                <input type="number" id="shippingAmount" value="0" min="0" oninput="generateInvoice()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Catatan Garansi / Keterangan</label>
+                            <textarea id="invoiceNotes" oninput="generateInvoice()">Garansi toko 3 hari sejak unit diterima. Terima kasih telah berbelanja di 88Sphone.</textarea>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
+
+            <!-- RIGHT: PREVIEW PANEL -->
+            <section class="preview-wrapper">
+                <div class="toolbar">
+                    <div class="toolbar-info">
+                        💡 <strong>Tips:</strong> Klik <em>Print / Save PDF</em> lalu pilih tujuan <strong>"Save as PDF"</strong> untuk mengirim file PDF ke WhatsApp customer.
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn print-btn" onclick="printInvoice()">🖨️ Print / Save PDF</button>
+                        <button class="action-btn download-btn" onclick="downloadInvoice()">💾 Download HTML</button>
+                    </div>
+                </div>
+
+                <div class="invoice-paper-container">
+                    <div class="invoice-preview" id="invoicePreview">
+                        <div class="invoice-top-bar"></div>
+                        
+                        <!-- Header -->
+                        <div class="invoice-header">
+                            <div class="brand-section">
+                                <div class="brand-logo-display" id="logoDisplayContainer">
+                                    <!-- Default Custom SVG Logo Matching User's Image -->
+                                    <svg id="defaultSvgLogo" width="195" height="92" viewBox="0 0 280 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#334155"/>
+                                                <stop offset="50%" stop-color="#0f172a"/>
+                                                <stop offset="100%" stop-color="#1e293b"/>
+                                            </linearGradient>
+                                            <linearGradient id="chromeS" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#ffffff"/>
+                                                <stop offset="40%" stop-color="#cbd5e1"/>
+                                                <stop offset="55%" stop-color="#475569"/>
+                                                <stop offset="100%" stop-color="#f1f5f9"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Interlocking 88 Monogram -->
+                                        <g transform="translate(102, 2)">
+                                            <path d="M26 42 C12 42 4 32 4 21 C4 9 14 2 26 2 C34 2 40 6 43 12 L34 17 C32 13 29 11 26 11 C19 11 14 15 14 21 C14 27 19 32 26 32 C32 32 36 28 38 21 L42 12 C45 5 52 2 60 2 C72 2 82 9 82 21 C82 32 74 42 60 42 C68 45 76 52 76 64 C76 77 65 86 52 86 C43 86 36 81 33 74 L42 69 C44 74 48 76 52 76 C60 76 66 71 66 64 C66 56 60 51 52 51 C45 51 41 56 39 64 L36 73 C33 81 26 86 17 86 C5 86 -4 77 -4 64 C-4 52 4 45 14 42 Z" fill="url(#metalDark)"/>
+                                            <!-- Leaf detail -->
+                                            <path d="M50 28 C50 18 59 13 67 13 C67 22 61 28 50 28 Z" fill="#1e293b"/>
+                                        </g>
+                                        <!-- Wordmark 88Sphone -->
+                                        <text x="140" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="35" letter-spacing="-1">
+                                            <tspan fill="#0f172a">88</tspan><tspan fill="url(#chromeS)" stroke="#334155" stroke-width="0.9">S</tspan><tspan fill="#0f172a">phone</tspan>
+                                        </text>
+                                    </svg>
+                                </div>
+                                <div class="brand-tagline">
+                                    Gadget, Smartphone, Tablet & Laptop Store • Medan, Indonesia
+                                </div>
+                            </div>
+
+                            <div class="invoice-meta-section">
+                                <div class="invoice-title">INVOICE</div>
+                                <table class="meta-table">
+                                    <tr>
+                                        <td class="meta-label">No. Invoice</td>
+                                        <td class="meta-value" id="previewNumber">INV-2026-001</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="meta-label">Tanggal</td>
+                                        <td class="meta-value" id="previewDate">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="meta-label">Pembayaran</td>
+                                        <td class="meta-value" id="previewMethod">Transfer Bank</td>
+                                    </tr>
+                                </table>
+                                <div id="previewStatusBadge" class="status-badge status-lunas">LUNAS (PAID)</div>
+                            </div>
+                        </div>
+
+                        <!-- Bill To -->
+                        <div class="client-grid">
+                            <div>
+                                <div class="section-eyebrow">Ditagihkan Kepada (Bill To)</div>
+                                <div class="bill-to-name" id="previewBillTo">Customer</div>
+                                <div class="bill-to-detail" id="previewCustomerDetail">-</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="section-eyebrow">Diterbitkan Oleh</div>
+                                <div class="bill-to-name" style="font-size: 0.98rem;">88SPHONE MEDAN</div>
+                                <div class="bill-to-detail">Instagram & TikTok: @88SPHONE<br>Medan, Sumatera Utara</div>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-wrapper">
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 48px;">No</th>
+                                        <th>Deskripsi Unit / Produk</th>
+                                        <th style="width: 65px; text-align: center;">Qty</th>
+                                        <th style="width: 135px; text-align: right;">Harga Satuan</th>
+                                        <th style="width: 145px; text-align: right;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Summary & Totals -->
+                        <div class="summary-grid">
+                            <div class="notes-box">
+                                <strong>Syarat & Catatan Garansi:</strong>
+                                <span id="previewNotes">-</span>
+                            </div>
+
+                            <div class="totals-box">
+                                <div class="total-row">
+                                    <span>Subtotal</span>
+                                    <span class="val" id="previewSubtotal">Rp 0</span>
+                                </div>
+                                <div class="total-row discount" id="discountRow" style="display: none;">
+                                    <span>Diskon / Potongan</span>
+                                    <span class="val" id="previewDiscount">- Rp 0</span>
+                                </div>
+                                <div class="total-row" id="shippingRow" style="display: none;">
+                                    <span>Ongkir / Biaya Tambahan</span>
+                                    <span class="val" id="previewShipping">Rp 0</span>
+                                </div>
+                                <div class="total-row grand-total">
+                                    <span>TOTAL TAGIHAN</span>
+                                    <span class="val" id="previewTotal">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terbilang -->
+                        <div class="terbilang-bar">
+                            <strong>Terbilang:</strong> <em id="previewTerbilang">Nol Rupiah</em>
+                        </div>
+
+                        <!-- Footer Payment & Signature -->
+                        <div class="invoice-footer">
+                            <div>
+                                <div class="section-eyebrow">Informasi Rekening Pembayaran</div>
+                                <div class="bank-cards">
+                                    <div class="bank-card">
+                                        <div class="bank-name">BANK BCA</div>
+                                        <div class="bank-acc">1951769130</div>
+                                        <div class="bank-holder">A/N CHEN CHIEN AN</div>
+                                    </div>
+                                    <div class="bank-card">
+                                        <div class="bank-name">BANK MANDIRI</div>
+                                        <div class="bank-acc">1050020049551</div>
+                                        <div class="bank-holder">A/N CHEN CHIEN AN</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="signature-box">
+                                <div class="signature-space">Hormat Kami,</div>
+                                <div class="signature-line">88SPHONE</div>
+                                <div class="signature-role">Authorized Seller</div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Social Strip -->
+                        <div class="social-strip">
+                            <span>Terima kasih atas kepercayaan Anda berbelanja di 88Sphone!</span>
+                            <div class="social-handles">
+                                <span>IG: @88SPHONE</span>
+                                <span>•</span>
+                                <span>TikTok: @88SPHONE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
     <script>
-        const PASSWORD = "88sphone2025";
+        const PASSWORD = "cca";
         let itemCounter = 0;
         const MAX_ITEMS = 10;
-        
+        let customLogoDataUrl = null;
+
+        // Check Login Session
         if (sessionStorage.getItem('loggedIn') === 'true') {
             showApp();
         }
-        
+
         function handleLogin(event) {
             event.preventDefault();
             const password = document.getElementById('passwordInput').value;
-            
             if (password === PASSWORD) {
                 sessionStorage.setItem('loggedIn', 'true');
                 showApp();
             } else {
-                document.getElementById('errorMessage').style.display = 'block';
-                setTimeout(() => {
-                    document.getElementById('errorMessage').style.display = 'none';
-                }, 3000);
+                const err = document.getElementById('errorMessage');
+                err.style.display = 'block';
+                setTimeout(() => { err.style.display = 'none'; }, 3000);
             }
         }
-        
+
         function showApp() {
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
-            setCurrentDate();
-            addItem(); // Add first item by default
-            generateInvoice();
+            initDefaults();
         }
-        
+
         function logout() {
             sessionStorage.removeItem('loggedIn');
             location.reload();
         }
-        
-        function setCurrentDate() {
+
+        function initDefaults() {
+            // Set Auto Date (Today YYYY-MM-DD for input[type=date])
             const today = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('previewDate').innerHTML = 
-                '<strong>Date:</strong> ' + today.toLocaleDateString('id-ID', options);
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('invoiceDate').value = `${yyyy}-${mm}-${dd}`;
+
+            // Set Default Invoice Number with current year
+            document.getElementById('invoiceNumber').value = `INV-${yyyy}-001`;
+
+            // Clear & Add 1 default item
+            document.getElementById('itemsContainer').innerHTML = '';
+            itemCounter = 0;
+            addItem();
+            generateInvoice();
         }
-        
+
+        function generateNewInvNumber() {
+            const year = new Date().getFullYear();
+            const rand = String(Math.floor(100 + Math.random() * 900));
+            document.getElementById('invoiceNumber').value = `INV-${year}-${rand}`;
+            generateInvoice();
+        }
+
+        // Logo Upload & Reset
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customLogoDataUrl = e.target.result;
+                document.getElementById('logoDisplayContainer').innerHTML = `<img src="${customLogoDataUrl}" alt="88Sphone Logo">`;
+                document.getElementById('logoStatusText').textContent = `Logo: ${file.name.substring(0, 18)}...`;
+                document.getElementById('resetLogoBtn').style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetLogo() {
+            customLogoDataUrl = null;
+            document.getElementById('logoInput').value = '';
+            document.getElementById('logoStatusText').textContent = 'Logo: Default 88Sphone';
+            document.getElementById('resetLogoBtn').style.display = 'none';
+            document.getElementById('logoDisplayContainer').innerHTML = `
+                <svg id="defaultSvgLogo" width="195" height="92" viewBox="0 0 280 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#334155"/>
+                            <stop offset="50%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
+                        </linearGradient>
+                        <linearGradient id="chromeS" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="40%" stop-color="#cbd5e1"/>
+                            <stop offset="55%" stop-color="#475569"/>
+                            <stop offset="100%" stop-color="#f1f5f9"/>
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(102, 2)">
+                        <path d="M26 42 C12 42 4 32 4 21 C4 9 14 2 26 2 C34 2 40 6 43 12 L34 17 C32 13 29 11 26 11 C19 11 14 15 14 21 C14 27 19 32 26 32 C32 32 36 28 38 21 L42 12 C45 5 52 2 60 2 C72 2 82 9 82 21 C82 32 74 42 60 42 C68 45 76 52 76 64 C76 77 65 86 52 86 C43 86 36 81 33 74 L42 69 C44 74 48 76 52 76 C60 76 66 71 66 64 C66 56 60 51 52 51 C45 51 41 56 39 64 L36 73 C33 81 26 86 17 86 C5 86 -4 77 -4 64 C-4 52 4 45 14 42 Z" fill="url(#metalDark)"/>
+                        <path d="M50 28 C50 18 59 13 67 13 C67 22 61 28 50 28 Z" fill="#1e293b"/>
+                    </g>
+                    <text x="140" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="35" letter-spacing="-1">
+                        <tspan fill="#0f172a">88</tspan><tspan fill="url(#chromeS)" stroke="#334155" stroke-width="0.9">S</tspan><tspan fill="#0f172a">phone</tspan>
+                    </text>
+                </svg>
+            `;
+        }
+
+        // Dynamic Items Management
         function addItem() {
-            if (itemCounter >= MAX_ITEMS) return;
+            const currentCount = document.querySelectorAll('.item-card').length;
+            if (currentCount >= MAX_ITEMS) return;
             
             itemCounter++;
             const container = document.getElementById('itemsContainer');
-            
             const itemCard = document.createElement('div');
             itemCard.className = 'item-card';
             itemCard.id = `item-${itemCounter}`;
             
             itemCard.innerHTML = `
                 <div class="item-header">
-                    <span class="item-number">Item ${itemCounter}</span>
-                    <button class="remove-item-btn" onclick="removeItem(${itemCounter})">Hapus</button>
+                    <span class="item-number">Unit / Item #${currentCount + 1}</span>
+                    <button type="button" class="remove-item-btn" onclick="removeItem(${itemCounter})">Hapus</button>
                 </div>
                 <div class="form-group">
-                    <label>Nama Produk</label>
-                    <input type="text" id="productName-${itemCounter}" placeholder="NAMA PRODUCT">
+                    <label>Nama Produk / Tipe HP</label>
+                    <input type="text" id="productName-${itemCounter}" placeholder="Contoh: iPhone 16 Pro Max 256GB Natural Titanium" oninput="generateInvoice()">
                 </div>
                 <div class="form-group">
-                    <label>Spesifikasi / Deskripsi</label>
-                    <textarea id="productSpecs-${itemCounter}" placeholder="DESKRIPSI"></textarea>
+                    <label>IMEI / Serial Number (Opsional)</label>
+                    <input type="text" id="productImei-${itemCounter}" placeholder="Contoh: 35489210xxxxxxx / SN: F2Lxxxx" oninput="generateInvoice()">
                 </div>
                 <div class="form-group">
-                    <label>Quantity</label>
-                    <input type="number" id="quantity-${itemCounter}" value="1" min="1">
+                    <label>Kelengkapan & Kondisi</label>
+                    <textarea id="productSpecs-${itemCounter}" placeholder="Contoh: Fullset Original, BH 98%, Ex iBox, Mulus 99%" oninput="generateInvoice()"></textarea>
                 </div>
-                <div class="form-group">
-                    <label>Unit Price (Rp)</label>
-                    <input type="number" id="unitPrice-${itemCounter}" value="0" min="0">
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Qty</label>
+                        <input type="number" id="quantity-${itemCounter}" value="1" min="1" oninput="generateInvoice()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Harga Satuan (Rp)</label>
+                        <input type="number" id="unitPrice-${itemCounter}" value="0" min="0" oninput="generateInvoice()">
+                    </div>
                 </div>
             `;
             
             container.appendChild(itemCard);
-            updateItemCount();
+            renumberItems();
             updateAddButton();
+            generateInvoice();
         }
-        
+
         function removeItem(id) {
+            const cards = document.querySelectorAll('.item-card');
+            if (cards.length <= 1) {
+                alert('Minimal harus ada 1 item di dalam invoice.');
+                return;
+            }
             const item = document.getElementById(`item-${id}`);
             if (item) {
                 item.remove();
-                updateItemCount();
+                renumberItems();
                 updateAddButton();
+                generateInvoice();
             }
         }
-        
-        function updateItemCount() {
-            const count = document.querySelectorAll('.item-card').length;
-            document.getElementById('itemCount').textContent = count;
+
+        function renumberItems() {
+            const cards = document.querySelectorAll('.item-card');
+            document.getElementById('itemCount').textContent = cards.length;
+            cards.forEach((card, idx) => {
+                const badge = card.querySelector('.item-number');
+                if (badge) badge.textContent = `Unit / Item #${idx + 1}`;
+            });
         }
-        
+
         function updateAddButton() {
             const count = document.querySelectorAll('.item-card').length;
             const addBtn = document.getElementById('addItemBtn');
-            
             if (count >= MAX_ITEMS) {
                 addBtn.disabled = true;
-                addBtn.textContent = '✓ Maksimal 10 Item';
+                addBtn.textContent = '✓ Maksimal 10 Item Tercapai';
             } else {
                 addBtn.disabled = false;
-                addBtn.textContent = '+ Tambah Item';
+                addBtn.textContent = '+ Tambah Item Produk';
             }
         }
-        
+
+        // Formatting Helpers
         function formatRupiah(number) {
-            return 'Rp ' + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            const num = Math.max(0, Math.round(number));
+            return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-        
+
+        function formatDateIndo(dateString) {
+            if (!dateString) return '-';
+            const parts = dateString.split('-');
+            const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+            return dateObj.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
         function numberToWords(number) {
+            number = Math.floor(Math.abs(number));
             const ones = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan'];
             const tens = ['', '', 'Dua Puluh', 'Tiga Puluh', 'Empat Puluh', 'Lima Puluh', 'Enam Puluh', 'Tujuh Puluh', 'Delapan Puluh', 'Sembilan Puluh'];
             const teens = ['Sepuluh', 'Sebelas', 'Dua Belas', 'Tiga Belas', 'Empat Belas', 'Lima Belas', 'Enam Belas', 'Tujuh Belas', 'Delapan Belas', 'Sembilan Belas'];
@@ -741,13 +1437,11 @@
             
             function convertHundreds(num) {
                 let result = '';
-                
                 if (num >= 100) {
                     result += (num >= 200 ? ones[Math.floor(num / 100)] + ' Ratus' : 'Seratus');
                     num %= 100;
                     if (num > 0) result += ' ';
                 }
-                
                 if (num >= 20) {
                     result += tens[Math.floor(num / 10)];
                     num %= 10;
@@ -757,18 +1451,23 @@
                 } else if (num > 0) {
                     result += ones[num];
                 }
-                
                 return result;
             }
-            
+
+            if (number >= 1000000000) {
+                const billions = Math.floor(number / 1000000000);
+                let result = convertHundreds(billions) + ' Miliar';
+                number %= 1000000000;
+                if (number > 0) result += ' ' + numberToWords(number);
+                return result;
+            }
             if (number >= 1000000) {
                 const millions = Math.floor(number / 1000000);
-                let result = (millions === 1 ? 'Satu' : convertHundreds(millions)) + ' Juta';
+                let result = convertHundreds(millions) + ' Juta';
                 number %= 1000000;
                 if (number > 0) result += ' ' + numberToWords(number);
                 return result;
             }
-            
             if (number >= 1000) {
                 const thousands = Math.floor(number / 1000);
                 let result = (thousands === 1 ? 'Seribu' : convertHundreds(thousands) + ' Ribu');
@@ -776,94 +1475,156 @@
                 if (number > 0) result += ' ' + convertHundreds(number);
                 return result;
             }
-            
             return convertHundreds(number);
         }
-        
+
+        // Main Render Function
         function generateInvoice() {
-            const invoiceNumber = document.getElementById('invoiceNumber').value || 'INV-2025-001';
-            const billTo = document.getElementById('billTo').value || '-';
+            const invoiceNumber = document.getElementById('invoiceNumber').value.trim() || 'INV-2026-001';
+            const invoiceDateRaw = document.getElementById('invoiceDate').value;
+            const paymentStatus = document.getElementById('paymentStatus').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
             
-            document.getElementById('previewNumber').textContent = 'No: ' + invoiceNumber;
+            const billTo = document.getElementById('billTo').value.trim() || 'Pelanggan 88Sphone';
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const customerAddress = document.getElementById('customerAddress').value.trim();
+            const notes = document.getElementById('invoiceNotes').value.trim();
+
+            document.getElementById('previewNumber').textContent = invoiceNumber;
+            document.getElementById('previewDate').textContent = formatDateIndo(invoiceDateRaw);
+            document.getElementById('previewMethod').textContent = paymentMethod;
             document.getElementById('previewBillTo').textContent = billTo;
-            
-            // Get all items
-            const items = [];
+
+            // Combine Phone & Address
+            const detailsArr = [];
+            if (customerPhone) detailsArr.push(`Telp/WA: ${customerPhone}`);
+            if (customerAddress) detailsArr.push(customerAddress);
+            document.getElementById('previewCustomerDetail').textContent = detailsArr.length > 0 ? detailsArr.join('\n') : 'Medan, Indonesia';
+
+            // Update Status Badge
+            const badgeEl = document.getElementById('previewStatusBadge');
+            badgeEl.className = 'status-badge';
+            if (paymentStatus === 'LUNAS') {
+                badgeEl.classList.add('status-lunas');
+                badgeEl.textContent = '✓ LUNAS (PAID)';
+            } else if (paymentStatus === 'DP') {
+                badgeEl.classList.add('status-dp');
+                badgeEl.textContent = '⏳ DP / PARTIAL PAID';
+            } else {
+                badgeEl.classList.add('status-unpaid');
+                badgeEl.textContent = 'BELUM LUNAS';
+            }
+
+            // Collect Items
             const itemCards = document.querySelectorAll('.item-card');
-            
+            let tableHTML = '';
+            let subtotal = 0;
+
             itemCards.forEach((card, index) => {
                 const id = card.id.split('-')[1];
-                const productName = document.getElementById(`productName-${id}`).value || '-';
-                const productSpecs = document.getElementById(`productSpecs-${id}`).value || '-';
-                const quantity = parseInt(document.getElementById(`quantity-${id}`).value) || 0;
-                const unitPrice = parseInt(document.getElementById(`unitPrice-${id}`).value) || 0;
-                
-                items.push({
-                    name: productName,
-                    specs: productSpecs,
-                    quantity: quantity,
-                    unitPrice: unitPrice,
-                    amount: quantity * unitPrice
-                });
-            });
-            
-            // Generate table rows
-            let tableHTML = '';
-            let grandTotal = 0;
-            
-            items.forEach((item, index) => {
-                grandTotal += item.amount;
+                const name = document.getElementById(`productName-${id}`).value.trim() || 'Nama Unit / Produk';
+                const imei = document.getElementById(`productImei-${id}`).value.trim();
+                const specs = document.getElementById(`productSpecs-${id}`).value.trim();
+                const qty = parseInt(document.getElementById(`quantity-${id}`).value) || 0;
+                const price = parseInt(document.getElementById(`unitPrice-${id}`).value) || 0;
+                const amount = qty * price;
+                subtotal += amount;
+
                 tableHTML += `
                     <tr>
-                        <td style="text-align: center;">${index + 1}</td>
+                        <td style="text-align: center; font-weight: 600; color: #64748b;">${index + 1}</td>
                         <td>
-                            <div class="item-name">${item.name}</div>
-                            <div class="item-specs">${item.specs}</div>
+                            <div class="item-name">${escapeHtml(name)}</div>
+                            ${imei ? `<div class="item-imei">IMEI/SN: ${escapeHtml(imei)}</div>` : ''}
+                            ${specs ? `<div class="item-specs">${escapeHtml(specs)}</div>` : ''}
                         </td>
-                        <td style="text-align: center;">${item.quantity}</td>
-                        <td style="text-align: right;">${formatRupiah(item.unitPrice)}</td>
-                        <td style="text-align: right;"><strong>${formatRupiah(item.amount)}</strong></td>
+                        <td class="num-col" style="text-align: center;">${qty}</td>
+                        <td class="num-col" style="text-align: right;">${formatRupiah(price)}</td>
+                        <td class="num-col" style="text-align: right;"><strong>${formatRupiah(amount)}</strong></td>
                     </tr>
                 `;
             });
-            
+
             document.getElementById('itemsTableBody').innerHTML = tableHTML;
-            document.getElementById('previewSubtotal').textContent = formatRupiah(grandTotal);
+
+            // Totals Calculation
+            const discount = parseInt(document.getElementById('discountAmount').value) || 0;
+            const shipping = parseInt(document.getElementById('shippingAmount').value) || 0;
+            const grandTotal = Math.max(0, subtotal - discount + shipping);
+
+            document.getElementById('previewSubtotal').textContent = formatRupiah(subtotal);
+
+            const discountRow = document.getElementById('discountRow');
+            if (discount > 0) {
+                discountRow.style.display = 'flex';
+                document.getElementById('previewDiscount').textContent = '- ' + formatRupiah(discount);
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            const shippingRow = document.getElementById('shippingRow');
+            if (shipping > 0) {
+                shippingRow.style.display = 'flex';
+                document.getElementById('previewShipping').textContent = formatRupiah(shipping);
+            } else {
+                shippingRow.style.display = 'none';
+            }
+
             document.getElementById('previewTotal').textContent = formatRupiah(grandTotal);
-            
-            const terbilang = numberToWords(grandTotal) + ' Rupiah';
-            document.getElementById('previewTerbilang').textContent = terbilang;
+            document.getElementById('previewTerbilang').textContent = numberToWords(grandTotal) + ' Rupiah';
+            document.getElementById('previewNotes').textContent = notes || '-';
         }
-        
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function resetForm() {
+            if (!confirm('Reset semua input form ke awal?')) return;
+            document.getElementById('billTo').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('discountAmount').value = '0';
+            document.getElementById('shippingAmount').value = '0';
+            initDefaults();
+        }
+
         function printInvoice() {
+            const invNum = document.getElementById('invoiceNumber').value || 'Invoice-88Sphone';
+            const oldTitle = document.title;
+            document.title = `${invNum} - 88Sphone`;
             window.print();
+            document.title = oldTitle;
         }
-        
+
         function downloadInvoice() {
+            const invNum = document.getElementById('invoiceNumber').value || 'invoice-88sphone';
             const invoiceHTML = document.getElementById('invoicePreview').outerHTML;
-            const fullHTML = `
-<!DOCTYPE html>
+            const styleContent = document.querySelector('style').innerHTML;
+            const fullHTML = `<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice 88Sphone</title>
+    <title>${invNum} - 88Sphone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        ${document.querySelector('style').innerHTML}
+        ${styleContent}
+        body { background: #f1f5f9; padding: 24px; }
+        .invoice-preview { margin: 0 auto; }
     </style>
 </head>
 <body>
     ${invoiceHTML}
 </body>
-</html>
-            `;
-            
+</html>`;
             const blob = new Blob([fullHTML], { type: 'text/html' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'invoice-88sphone.html';
+            a.download = `${invNum.replace(/[^a-zA-Z0-9-_]/g, '_')}.html`;
             a.click();
             URL.revokeObjectURL(url);
         }
