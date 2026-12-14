@@ -313,24 +313,6 @@
         }
         .btn-mini:hover { background: #e2e8f0; }
 
-        /* Logo Upload Box */
-        .logo-upload-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 12px;
-            background: #f8fafc;
-            border: 1.5px dashed #cbd5e1;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-size: 0.8rem;
-        }
-
-        .logo-upload-actions {
-            display: flex;
-            gap: 6px;
-        }
-
         /* Item Cards */
         .items-divider {
             border-top: 1px solid var(--border);
@@ -501,16 +483,17 @@
         }
 
         .brand-logo-display {
-            max-height: 85px;
+            max-height: 95px;
             width: auto;
             display: flex;
             align-items: center;
         }
 
         .brand-logo-display img {
-            max-height: 82px;
+            max-height: 90px;
             width: auto;
             object-fit: contain;
+            mix-blend-mode: multiply;
         }
 
         .brand-tagline {
@@ -892,7 +875,7 @@
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
+    <!-- LOGIN SCREEN -->
     <div class="login-wrapper" id="loginScreen">
         <div class="login-container">
             <div class="login-logo">
@@ -930,17 +913,6 @@
                 </div>
 
                 <div class="form-body">
-                    <!-- Logo Customization -->
-                    <div class="section-label">Identitas & Logo Toko</div>
-                    <div class="logo-upload-box">
-                        <span id="logoStatusText" style="font-weight: 600; color: #334155;">Logo: Default 88Sphone</span>
-                        <div class="logo-upload-actions">
-                            <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
-                            <button type="button" class="btn-mini" style="padding: 5px 10px;" onclick="document.getElementById('logoInput').click()">📁 Ganti Logo</button>
-                            <button type="button" class="btn-mini" id="resetLogoBtn" style="padding: 5px 8px; display:none;" onclick="resetLogo()">↺</button>
-                        </div>
-                    </div>
-
                     <!-- Invoice Metadata -->
                     <div class="section-label">Detail Dokumen</div>
                     <div class="form-row">
@@ -1044,32 +1016,7 @@
                         <div class="invoice-header">
                             <div class="brand-section">
                                 <div class="brand-logo-display" id="logoDisplayContainer">
-                                    <!-- Default Custom SVG Logo Matching User's Image -->
-                                    <svg id="defaultSvgLogo" width="195" height="92" viewBox="0 0 280 132" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <defs>
-                                            <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop offset="0%" stop-color="#334155"/>
-                                                <stop offset="50%" stop-color="#0f172a"/>
-                                                <stop offset="100%" stop-color="#1e293b"/>
-                                            </linearGradient>
-                                            <linearGradient id="chromeS" x1="0%" y1="0%" x2="0%" y2="100%">
-                                                <stop offset="0%" stop-color="#ffffff"/>
-                                                <stop offset="40%" stop-color="#cbd5e1"/>
-                                                <stop offset="55%" stop-color="#475569"/>
-                                                <stop offset="100%" stop-color="#f1f5f9"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <!-- Interlocking 88 Monogram -->
-                                        <g transform="translate(102, 2)">
-                                            <path d="M26 42 C12 42 4 32 4 21 C4 9 14 2 26 2 C34 2 40 6 43 12 L34 17 C32 13 29 11 26 11 C19 11 14 15 14 21 C14 27 19 32 26 32 C32 32 36 28 38 21 L42 12 C45 5 52 2 60 2 C72 2 82 9 82 21 C82 32 74 42 60 42 C68 45 76 52 76 64 C76 77 65 86 52 86 C43 86 36 81 33 74 L42 69 C44 74 48 76 52 76 C60 76 66 71 66 64 C66 56 60 51 52 51 C45 51 41 56 39 64 L36 73 C33 81 26 86 17 86 C5 86 -4 77 -4 64 C-4 52 4 45 14 42 Z" fill="url(#metalDark)"/>
-                                            <!-- Leaf detail -->
-                                            <path d="M50 28 C50 18 59 13 67 13 C67 22 61 28 50 28 Z" fill="#1e293b"/>
-                                        </g>
-                                        <!-- Wordmark 88Sphone -->
-                                        <text x="140" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="35" letter-spacing="-1">
-                                            <tspan fill="#0f172a">88</tspan><tspan fill="url(#chromeS)" stroke="#334155" stroke-width="0.9">S</tspan><tspan fill="#0f172a">phone</tspan>
-                                        </text>
-                                    </svg>
+                                    <img src="logo 88sphone.jfif" alt="88Sphone Logo">
                                 </div>
                                 <div class="brand-tagline">
                                     Gadget, Smartphone, Tablet & Laptop Store • Medan, Indonesia
@@ -1202,7 +1149,6 @@
         const PASSWORD = "cca";
         let itemCounter = 0;
         const MAX_ITEMS = 10;
-        let customLogoDataUrl = null;
 
         // Check Login Session
         if (sessionStorage.getItem('loggedIn') === 'true') {
@@ -1256,51 +1202,6 @@
             const rand = String(Math.floor(100 + Math.random() * 900));
             document.getElementById('invoiceNumber').value = `INV-${year}-${rand}`;
             generateInvoice();
-        }
-
-        // Logo Upload & Reset
-        function handleLogoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                customLogoDataUrl = e.target.result;
-                document.getElementById('logoDisplayContainer').innerHTML = `<img src="${customLogoDataUrl}" alt="88Sphone Logo">`;
-                document.getElementById('logoStatusText').textContent = `Logo: ${file.name.substring(0, 18)}...`;
-                document.getElementById('resetLogoBtn').style.display = 'inline-block';
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function resetLogo() {
-            customLogoDataUrl = null;
-            document.getElementById('logoInput').value = '';
-            document.getElementById('logoStatusText').textContent = 'Logo: Default 88Sphone';
-            document.getElementById('resetLogoBtn').style.display = 'none';
-            document.getElementById('logoDisplayContainer').innerHTML = `
-                <svg id="defaultSvgLogo" width="195" height="92" viewBox="0 0 280 132" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#334155"/>
-                            <stop offset="50%" stop-color="#0f172a"/>
-                            <stop offset="100%" stop-color="#1e293b"/>
-                        </linearGradient>
-                        <linearGradient id="chromeS" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="40%" stop-color="#cbd5e1"/>
-                            <stop offset="55%" stop-color="#475569"/>
-                            <stop offset="100%" stop-color="#f1f5f9"/>
-                        </linearGradient>
-                    </defs>
-                    <g transform="translate(102, 2)">
-                        <path d="M26 42 C12 42 4 32 4 21 C4 9 14 2 26 2 C34 2 40 6 43 12 L34 17 C32 13 29 11 26 11 C19 11 14 15 14 21 C14 27 19 32 26 32 C32 32 36 28 38 21 L42 12 C45 5 52 2 60 2 C72 2 82 9 82 21 C82 32 74 42 60 42 C68 45 76 52 76 64 C76 77 65 86 52 86 C43 86 36 81 33 74 L42 69 C44 74 48 76 52 76 C60 76 66 71 66 64 C66 56 60 51 52 51 C45 51 41 56 39 64 L36 73 C33 81 26 86 17 86 C5 86 -4 77 -4 64 C-4 52 4 45 14 42 Z" fill="url(#metalDark)"/>
-                        <path d="M50 28 C50 18 59 13 67 13 C67 22 61 28 50 28 Z" fill="#1e293b"/>
-                    </g>
-                    <text x="140" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="35" letter-spacing="-1">
-                        <tspan fill="#0f172a">88</tspan><tspan fill="url(#chromeS)" stroke="#334155" stroke-width="0.9">S</tspan><tspan fill="#0f172a">phone</tspan>
-                    </text>
-                </svg>
-            `;
         }
 
         // Dynamic Items Management
