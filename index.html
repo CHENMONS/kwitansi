@@ -567,7 +567,7 @@
             border: 1.5px solid #fca5a5;
         }
 
-        /* Bill To & Payment Info Grid */
+        /* Bill To & Issuer Info Grid */
         .client-grid {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
@@ -636,18 +636,6 @@
             color: #0f172a;
             font-size: 0.92rem;
             margin-bottom: 3px;
-        }
-
-        .item-imei {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            background: #f1f5f9;
-            color: #334155;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-bottom: 4px;
-            border: 1px solid #e2e8f0;
         }
 
         .item-specs {
@@ -929,24 +917,13 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Status Pembayaran</label>
-                            <select id="paymentStatus" onchange="generateInvoice()">
-                                <option value="LUNAS">LUNAS (PAID)</option>
-                                <option value="DP">DP / PARTIAL</option>
-                                <option value="UNPAID">BELUM LUNAS</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Metode Pembayaran</label>
-                            <select id="paymentMethod" onchange="generateInvoice()">
-                                <option value="Transfer Bank (BCA / Mandiri)">Transfer Bank</option>
-                                <option value="Cash / COD">Cash / COD</option>
-                                <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
-                                <option value="Tokopedia / Shopee">Marketplace</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label>Status Pembayaran</label>
+                        <select id="paymentStatus" onchange="generateInvoice()">
+                            <option value="LUNAS">LUNAS (PAID)</option>
+                            <option value="DP">DP / PARTIAL</option>
+                            <option value="UNPAID">BELUM LUNAS</option>
+                        </select>
                     </div>
 
                     <!-- Customer Info -->
@@ -960,10 +937,6 @@
                             <label>No. HP / WhatsApp</label>
                             <input type="text" id="customerPhone" placeholder="0812-xxxx-xxxx" oninput="generateInvoice()">
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Alamat / Lokasi COD (Opsional)</label>
-                        <input type="text" id="customerAddress" placeholder="Contoh: Medan / Sun Plaza" oninput="generateInvoice()">
                     </div>
 
                     <!-- Items Section -->
@@ -1033,10 +1006,6 @@
                                     <tr>
                                         <td class="meta-label">Tanggal</td>
                                         <td class="meta-value" id="previewDate">-</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="meta-label">Pembayaran</td>
-                                        <td class="meta-value" id="previewMethod">Transfer Bank</td>
                                     </tr>
                                 </table>
                                 <div id="previewStatusBadge" class="status-badge status-lunas">LUNAS (PAID)</div>
@@ -1225,10 +1194,6 @@
                     <input type="text" id="productName-${itemCounter}" placeholder="Contoh: iPhone 16 Pro Max 256GB Natural Titanium" oninput="generateInvoice()">
                 </div>
                 <div class="form-group">
-                    <label>IMEI / Serial Number (Opsional)</label>
-                    <input type="text" id="productImei-${itemCounter}" placeholder="Contoh: 35489210xxxxxxx / SN: F2Lxxxx" oninput="generateInvoice()">
-                </div>
-                <div class="form-group">
                     <label>Kelengkapan & Kondisi</label>
                     <textarea id="productSpecs-${itemCounter}" placeholder="Contoh: Fullset Original, BH 98%, Ex iBox, Mulus 99%" oninput="generateInvoice()"></textarea>
                 </div>
@@ -1359,23 +1324,22 @@
             const invoiceNumber = document.getElementById('invoiceNumber').value.trim() || 'INV-2026-001';
             const invoiceDateRaw = document.getElementById('invoiceDate').value;
             const paymentStatus = document.getElementById('paymentStatus').value;
-            const paymentMethod = document.getElementById('paymentMethod').value;
             
             const billTo = document.getElementById('billTo').value.trim() || 'Pelanggan 88Sphone';
             const customerPhone = document.getElementById('customerPhone').value.trim();
-            const customerAddress = document.getElementById('customerAddress').value.trim();
             const notes = document.getElementById('invoiceNotes').value.trim();
 
             document.getElementById('previewNumber').textContent = invoiceNumber;
             document.getElementById('previewDate').textContent = formatDateIndo(invoiceDateRaw);
-            document.getElementById('previewMethod').textContent = paymentMethod;
             document.getElementById('previewBillTo').textContent = billTo;
 
-            // Combine Phone & Address
-            const detailsArr = [];
-            if (customerPhone) detailsArr.push(`Telp/WA: ${customerPhone}`);
-            if (customerAddress) detailsArr.push(customerAddress);
-            document.getElementById('previewCustomerDetail').textContent = detailsArr.length > 0 ? detailsArr.join('\n') : 'Medan, Indonesia';
+            const custDetailEl = document.getElementById('previewCustomerDetail');
+            if (customerPhone) {
+                custDetailEl.style.display = 'block';
+                custDetailEl.textContent = `Telp/WA: ${customerPhone}`;
+            } else {
+                custDetailEl.style.display = 'none';
+            }
 
             // Update Status Badge
             const badgeEl = document.getElementById('previewStatusBadge');
@@ -1399,7 +1363,6 @@
             itemCards.forEach((card, index) => {
                 const id = card.id.split('-')[1];
                 const name = document.getElementById(`productName-${id}`).value.trim() || 'Nama Unit / Produk';
-                const imei = document.getElementById(`productImei-${id}`).value.trim();
                 const specs = document.getElementById(`productSpecs-${id}`).value.trim();
                 const qty = parseInt(document.getElementById(`quantity-${id}`).value) || 0;
                 const price = parseInt(document.getElementById(`unitPrice-${id}`).value) || 0;
@@ -1411,7 +1374,6 @@
                         <td style="text-align: center; font-weight: 600; color: #64748b;">${index + 1}</td>
                         <td>
                             <div class="item-name">${escapeHtml(name)}</div>
-                            ${imei ? `<div class="item-imei">IMEI/SN: ${escapeHtml(imei)}</div>` : ''}
                             ${specs ? `<div class="item-specs">${escapeHtml(specs)}</div>` : ''}
                         </td>
                         <td class="num-col" style="text-align: center;">${qty}</td>
@@ -1461,7 +1423,6 @@
             if (!confirm('Reset semua input form ke awal?')) return;
             document.getElementById('billTo').value = '';
             document.getElementById('customerPhone').value = '';
-            document.getElementById('customerAddress').value = '';
             document.getElementById('discountAmount').value = '0';
             document.getElementById('shippingAmount').value = '0';
             initDefaults();
